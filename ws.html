@@ -1,6 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><pre id="o"></pre><script src="lib/peerjs.min.js"></script><script>
-const o=document.getElementById('o'),t=performance.now(),log=m=>o.textContent+=((performance.now()-t)/1e3).toFixed(2)+'s '+m+'\n';
-const id='rtk-test'+Math.random().toString(36).slice(2,12),a=new Peer(id),ok=(p,n)=>{const c=p.peerConnection;log(n+' signaling='+c.signalingState+' local='+(c.localDescription||{}).type+' remote='+(c.remoteDescription||{}).type+' ice='+c.iceConnectionState)};
-a.on('error',e=>log('A '+e.type));a.on('open',()=>{log('画面 受付ずみ');const b=new Peer();b.on('error',e=>log('B '+e.type));b.on('open',()=>{log('スマホ 受付ずみ');const c=b.connect(id,{reliable:false});c.on('open',()=>log('直接つながった'));setTimeout(()=>ok(c,'スマホ'),4000)})});
-a.on('connection',c=>{log('画面に申し込みが届いた');setTimeout(()=>{ok(c,'画面');log('おわり')},5000)});
-</script>
